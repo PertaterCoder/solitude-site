@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solitude | Dispersed camping: Privacy Policy</title>
+<meta name="description" content="What Solitude sends off your phone, who receives it, and how long it is kept.">
+<style>
+:root { --bg: #fbfaf7; --fg: #1d1f1c; --muted: #5d625a; --accent: #9a4d12; --rule: #dedbd2; --code: #efece4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #161815; --fg: #e8e6e0; --muted: #a4a89f; --accent: #f0a868; --rule: #34372f; --code: #23261f; }
+}
+:root[data-theme="dark"] { --bg: #161815; --fg: #e8e6e0; --muted: #a4a89f; --accent: #f0a868; --rule: #34372f; --code: #23261f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 16px 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+p, li { overflow-wrap: anywhere; }
+a { color: var(--accent); }
+code { background: var(--code); padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); }
+th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Solitude | Dispersed camping: Privacy Policy</h1>
+<p><strong>Effective date:</strong> December 21, 2026
+<strong>Developer:</strong> Solitude
+<strong>Contact:</strong> info@solitudecamping.app</p>
+<p>Solitude helps you find places to camp on public land in the United States. It was built so that
+nobody, including us, learns which spots you find. This policy explains what leaves your phone, who
+receives it, and how long it is kept. It covers the iPhone app and the Android app; where they differ, the
+policy says so.</p>
+<h2>The short version</h2>
+<ul>
+<li><strong>No accounts, no ads, no tracking, no analytics.</strong> The app has no sign-in. It contains no third-party
+  analytics or advertising code and does not follow you across other apps or websites. We do not sell
+  or share your information.</li>
+<li><strong>The scan runs on your phone.</strong> By default we never see the spots your phone finds after a scan: which
+  spots score well, which ones you look at, and which ones you open in a maps app never reach us.</li>
+<li><strong>You can choose to send us diagnostics.</strong> If something goes wrong, you can send us the app's log files
+  from Settings. That is always your choice, and nothing is sent unless you send it.</li>
+<li><strong>You can choose to report a spot that isn't a campsite.</strong> The app asks each time. A report contains that
+  spot's location, its aerial photo and your reason, and we use it only to train the app (section 8).</li>
+<li><strong>Our server sees the area you download.</strong> To download an area, the app sends our server the rectangle
+  around it. Our server's request log keeps that rectangle with your IP address for 14 days. If you center
+  an area on your current location, the middle of that rectangle is where you were.</li>
+<li><strong>Some features use Apple, Google or the US Geological Survey (USGS),</strong> only when you use them: place search
+  and the map on the New Area screen, and the Apple Maps and Google Maps buttons on a spot (section 6).</li>
+</ul>
+<h2>1. Who we are</h2>
+<p>Solitude ("we", "us") is an independent app. You can reach us at info@solitudecamping.app.</p>
+<p>This policy covers the Solitude apps for iPhone and Android and the data server they download areas from.</p>
+<h2>2. What stays on your phone</h2>
+<p>These are kept on your phone and are never sent to us:</p>
+<ul>
+<li>the areas you download, the names you give them, and the photos, roads, maps and access information
+  inside them;</li>
+<li>the scores the app computes and every scan result;</li>
+<li>which spots you look at, and which ones you open in a maps app;</li>
+<li>the spots you mark as not a campsite, and why, unless you choose to send a report about one (section 8);</li>
+<li>your settings;</li>
+<li>your location, unless you center an area on it (see sections 3 and 5);</li>
+<li>the app's activity log (see section 8).</li>
+</ul>
+<p><strong>iPhone:</strong> downloaded areas are excluded from iCloud and computer backups. Your settings and the app's activity
+log are included in your own iPhone backup, like any app's files.
+<strong>Android:</strong> only your settings are included in your Google backup and in transfers to a new phone. Areas, scan
+results and the activity log are not.</p>
+<p>Deleting an area removes it from your phone. Deleting the app removes everything it stored on your phone.</p>
+<p><strong>Why we can say "we can't", not only "we won't":</strong> there is no account and no way in the app to upload any of
+the data above. Unless you choose to send us something (section 8), we could not hand it to anyone even if
+asked.</p>
+<h2>3. What our server receives</h2>
+<p>Solitude's data server runs on Amazon Web Services (AWS) in the US West (Oregon) region. AWS hosts it for us.</p>
+<p><strong>When you download an area,</strong> the app sends our server:</p>
+<ul>
+<li><strong>the area's rectangle:</strong> the south, west, north and east edges around the circle you chose. Its middle is
+  the point you centered the area on. The name you gave the area is <strong>not</strong> sent;</li>
+<li>an identifier for the analysis settings, which is the same for everyone who uses the same settings;</li>
+<li>a key that is the same in every copy of the app (it identifies the app, not you).</li>
+</ul>
+<p>The area itself then downloads from Amazon S3 storage through a link that expires after six hours.</p>
+<p><strong>When you tap "Update closures"</strong> on a spot, the app sends the IDs of the large map squares (roughly 17 by 13
+miles) that the whole area touches. It does not send the spot.</p>
+<p><strong>With every request,</strong> like any internet connection, our server sees your <strong>IP address</strong>, the time, and the
+app's name, which is the same for every user of the same app. The app sends no device identifier,
+no advertising identifier and no account.</p>
+<p><strong>Our server never receives</strong> the scores, which spots you look at or open in a maps app, or anything you
+export, unless you send a spot report about one spot (section 8). It learns your location only in the one way described next.</p>
+<p><strong>What the rectangle can reveal.</strong> You choose where an area is, so its rectangle shows which region you are
+interested in. If you tap <strong>Use my location</strong> and download an area around it, the middle of the rectangle is
+your position at that moment, to within about 100 meters (330 feet). That is why we keep the request log for
+only 14 days (see section 4). If you would rather not send it, search for a nearby place or move the map
+instead of using your location.</p>
+<h2>4. What we keep, and for how long</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Contains</th>
+<th>Kept for</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server request log</td>
+<td>Time, IP address, the request (including the area rectangle or map-square IDs), the server's answer (status, size, duration), the app name</td>
+<td><strong>14 days</strong>, then deleted automatically</td>
+<td>Running the service, fixing errors, spotting abuse</td>
+</tr>
+<tr>
+<td>Recent-connections list</td>
+<td>For each IP address that connected: the time it was last seen, the kind of request (no rectangle), the app name</td>
+<td>The 10 most recent stay. Older ones are deleted the next time we open our server dashboard. There is no fixed time limit today</td>
+<td>Seeing at a glance who is using the server</td>
+</tr>
+<tr>
+<td>Daily security summary</td>
+<td>IP addresses other than ours that connected in the last day, with request counts, times, kinds of request and the app name. No rectangles</td>
+<td>90 days</td>
+<td>Noticing abuse of and attacks on the server</td>
+</tr>
+<tr>
+<td>Prepared area files</td>
+<td>The area's rectangle, the analysis settings, when it was prepared, and its public data (spots, roads, photos)</td>
+<td>Up to <strong>180 days</strong> after it was last prepared, then deleted automatically</td>
+<td>Not preparing the same area twice</td>
+</tr>
+<tr>
+<td>Spot reports (only the ones you send)</td>
+<td>The spot's location and aerial photo, your reason and note, the model's score and version, the date, a daily network code (no IP address), and the spot's land manager and road type from our own map data</td>
+<td>Up to <strong>180 days</strong> on the server; afterwards possibly in our training data, with nothing that links them to you</td>
+<td>Training the app's model</td>
+</tr>
+</tbody>
+</table></div>
+<p>The prepared area files contain <strong>no IP address and nothing about who asked</strong>. Once the 14-day request log
+has expired, nothing on our server links an area to a connection.</p>
+<p>The daily security summary is produced by an automated check of the request log. It is saved on the
+developer's computer and sent to the developer as a private Slack message when it finds something.</p>
+<p>Our AWS account also keeps an audit trail of changes to the account itself, threat-detection findings, and
+cost alerts. These record what happens to our infrastructure, not your requests.</p>
+<h2>5. Your location</h2>
+<p>Solitude asks to use your location <strong>while you use the app</strong>, the first time you tap <strong>Use my location</strong> or
+open an area's map. The app uses it on your phone to center the New Area map and to show your position on
+the map. On Android, the app reads your location from the phone's own location service, not from Google Play
+services. It never uses your location in the background and keeps no record of where you have been. The one
+exception is the one you control: if you center an area on where you are, that point is saved with the area on
+your phone, and the area's rectangle is sent when you download it, as described in section 3.</p>
+<p>You can say no, or change your mind at any time: on iPhone in <strong>Settings &gt; Privacy &amp; Security &gt; Location
+Services &gt; Solitude</strong>, on Android in <strong>Settings &gt; Apps &gt; Solitude &gt; Permissions &gt; Location</strong>. The app works
+without it: search for a place or move the map instead.</p>
+<h2>6. Apple, Google and USGS</h2>
+<p>Some features use Apple, Google or the US Geological Survey (USGS). What they receive is covered by their own
+privacy policies: <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>
+and <a href="https://www.usgs.gov/privacy-policies">USGS</a>.</p>
+<p><strong>On iPhone:</strong></p>
+<ul>
+<li><strong>Place search</strong> on the New Area screen uses Apple's map search. What you type is sent to Apple to suggest
+  places.</li>
+<li><strong>The map on the New Area screen</strong> is Apple's map, which loads map data from Apple for the region you look at.
+  The maps of a downloaded area use the photos inside the area, but may still load some map data from Apple,
+  for example at zoom levels the area does not include.</li>
+</ul>
+<p><strong>On Android:</strong></p>
+<ul>
+<li><strong>Place search</strong> on the New Area screen uses Android's built-in place lookup when you submit a search (not on
+  every keystroke). On most phones that service is provided by Google, which receives what you typed.</li>
+<li><strong>The map on the New Area screen,</strong> and the maps of an area at zoom levels it does not include, load public map
+  tiles from the USGS National Map for the region you look at. USGS sees your IP address and which tiles were
+  requested, like any website.</li>
+</ul>
+<p><strong>On both:</strong></p>
+<ul>
+<li><strong>The Apple Maps and Google Maps buttons</strong> on a spot send that spot's coordinates to Apple Maps, or to the
+  Google Maps app or website, so they can show it. Nothing is sent unless you tap a button, and the screen
+  says so next to the buttons.</li>
+<li><strong>Links to agency websites</strong> (closure orders, motor vehicle use maps, land rules, data licenses) open in your
+  browser. Those sites see your visit like any other.</li>
+</ul>
+<h2>7. Notifications, progress and background downloads</h2>
+<p><strong>iPhone:</strong> the app can tell you when an area has finished downloading, and it shows download and scan progress
+as a Live Activity on your Lock Screen. You can turn either off in your iPhone's Settings, under <strong>Solitude</strong>.</p>
+<p><strong>Android:</strong> the app shows download and scan progress, and tells you when they finish, as notifications. You
+can turn them off in <strong>Settings &gt; Apps &gt; Solitude &gt; Notifications</strong>.</p>
+<p>On both, these are created on your phone: we run no push-notification server and receive no device token.
+They show the area's name, so anyone who can see your lock screen can read it. Downloads continue in the
+background through the phone's own download service (iOS) or job scheduler (Android), which sends nothing to
+us beyond the requests in section 3.</p>
+<h2>8. Things you choose to share</h2>
+<p>By default, nothing in this section leaves your phone. Each item below is something you decide to send.</p>
+<p><strong>Share diagnostics</strong> (in the app's Settings) is how you can send us the app's log files if you want help with a
+problem. It opens your phone's share sheet; nothing is sent unless you pick a destination, such as an email to us,
+and send it. The files contain:</p>
+<ul>
+<li>the app's activity log: <strong>the names of your areas</strong>, download and scan events, counts, timings, error
+  messages, the times you opened a spot in a maps app (not which spot), and download identifiers that we
+  could match to an area's rectangle on our server while that area's files exist (section 4);</li>
+<li>how the on-device model loaded: app version, operating system version, phone model, memory figures and
+  timings.</li>
+</ul>
+<p>They do not contain the spots your scan found, their scores, your location, or the coordinates of your areas.
+Sending diagnostics is never required to use the app. If you send them to us, we use
+them only to fix the problem you reported, and we delete them when it is resolved, or after 90 days at the
+latest.</p>
+<p><strong>Spot reports.</strong> If a spot the app suggests isn't a campsite, you can mark it on the spot's card, on the map
+or in the results list. The mark stays on your phone. Each time you mark a spot, the app asks whether to also
+send us a report; the first time, it shows exactly what a report contains. Nothing is sent unless you tap
+<strong>Mark and send report</strong>. A report goes to our server and nowhere else. It contains:</p>
+<ul>
+<li>the spot's location (its GPS coordinates);</li>
+<li>the aerial photo of the spot that your phone scanned (USDA NAIP imagery, which is public domain), with a
+  fingerprint (SHA-256) of the file;</li>
+<li>the reason you picked, and your note if you wrote one;</li>
+<li>the score the app gave the spot, the model version, and which part of your phone ran the model (for example
+  the GPU);</li>
+<li>the spot type, the analysis-settings identifier (section 3) and the app version;</li>
+<li>a random code made for this report alone, so that you can withdraw it.</li>
+</ul>
+<p>It does <strong>not</strong> contain your name, an account, a device identifier, your own location, the name or rectangle of
+the area, or any other spot. The app never sends spots you like.</p>
+<p>Like every request, a report reaches our server with your IP address. For reports, the server does not write
+the IP address to its request log, does not list it among recent connections, and does not store it with the
+report. To notice abuse (someone sending floods of fake reports), it stores a short code computed from your
+network address and a secret that is replaced every day and deleted after two days. Once the secret is gone,
+the code cannot be turned back into an address or matched to codes from other days. The report is stored with
+the date it arrived, not the time.</p>
+<p>We look at reports and use them to train the app's model, so that it stops suggesting places like the one you
+reported. Reports are never used to hide or remove a spot for other users, and we don't sell or share them.
+Reports are deleted from our server after 180 days at the latest. When we copy a report into our training data,
+we keep the location, photo, reason, note and the model's score, but not the network code or the date (only
+the month). In place of the random code we keep a one-way fingerprint of it, so that a withdrawal still finds
+the report. Reports may stay in our training data after that, with nothing that links them to you.</p>
+<p>To withdraw a report, open <strong>Settings &gt; Marked spots</strong> and swipe it. Unmarking a spot also withdraws its
+report. The server then deletes it; if it was already copied into our training data, we remove it the next
+time we update that data. Some reports are not used at all, for example reports from the areas we keep aside
+to test the model.</p>
+<p><strong>Export GeoJSON</strong> (in an area's results) creates a file with the coordinates and scores of every spot in the
+list and opens the share sheet. It goes only where you send it. We never ask for it; if you send it to us,
+we will see those spots.</p>
+<p><strong>If you email us,</strong> we receive your email address and what you write. We use it only to answer you and
+delete it when the conversation is over, or after 12 months at the latest.</p>
+<h2>9. Beta testing and Apple's and Google's reports</h2>
+<p><strong>If you test a beta through TestFlight (iPhone),</strong> Apple shares with us the email address you were invited
+with (if we invited you by email), the feedback and screenshots you send through TestFlight, crash reports, and
+your device model and iOS version, along with install and session counts.</p>
+<p><strong>If you test through Google Play's testing program (Android),</strong> we see the Google account email address we
+added to the tester list, and Google Play shows us crash and "app not responding" reports, device models,
+Android versions and install counts, without your name.</p>
+<p>We use these only to improve the app and to contact you about the beta.</p>
+<p><strong>If you have turned on "Share With App Developers"</strong> in your iPhone's settings, Apple may give us crash
+reports and app usage figures that Apple says do not identify you. On Android, Google Play gives developers
+similar crash and performance reports when your phone is set to share usage and diagnostics with Google.</p>
+<h2>10. Who else handles data, and what we never do</h2>
+<p>We use these service providers. They handle data only to provide their service to us:</p>
+<ul>
+<li><strong>Amazon Web Services</strong> hosts the server, its logs, the area files and spot reports (section 4).</li>
+<li><strong>Apple</strong> distributes the iPhone app, runs TestFlight, and provides the iPhone features in section 6.</li>
+<li><strong>Google</strong> distributes the Android app through Google Play, runs Play testing, and may provide place search on
+  Android (section 6).</li>
+<li><strong>USGS</strong> serves the public map tiles the Android app loads (section 6).</li>
+<li><strong>Slack</strong> carries the daily security summary to the developer (section 4).</li>
+<li><strong>Anthropic</strong> provides the AI assistant we use to run and troubleshoot the service. When it investigates a
+  problem it may read the server's logs, including IP addresses and area rectangles, and it runs the daily
+  security check.</li>
+<li><strong>Google (Google Workspace)</strong> handles email you send us.</li>
+<li><strong>GitHub (GitHub Pages)</strong> hosts this web page. The page has no cookies, scripts or analytics; the host keeps its own
+  record of visits, including IP addresses.</li>
+</ul>
+<p>We do <strong>not</strong> sell your information, share it for advertising, or use it to track you across apps and
+websites. We do not combine it with other data to work out who you are. We would disclose it only if the law
+required us to, and the short retention periods above mean there is little to disclose.</p>
+<h2>11. Your choices and rights</h2>
+<ul>
+<li><strong>Use the app without your location:</strong> search for a place or move the map.</li>
+<li><strong>Keep spots to yourself:</strong> don't tap the Apple Maps or Google Maps buttons, and don't export or share.</li>
+<li><strong>Delete what is on your phone:</strong> delete an area, or delete the app.</li>
+<li><strong>Spot reports</strong> are sent only when you tap Mark and send report. Withdraw one in <strong>Settings &gt; Marked spots</strong>.</li>
+<li><strong>Turn off notifications or Live Activities</strong> in your phone's settings (section 7).</li>
+<li><strong>Server records</strong> delete themselves after 14 days (request log) or 180 days (area files, which hold no link
+  to you). Because there are no accounts, we cannot look you up by name. If you send us your IP address and
+  roughly when you used the app, we will delete the request-log records from that period before the 14 days
+  are up and tell you when it is done.</li>
+</ul>
+<p>Depending on where you live (for example California, Colorado, Virginia and other US states), you may have
+the right to know what personal information we hold about you, to get a copy, to have it corrected or
+deleted, and to opt out of its sale or use for targeted advertising (we do neither). To use any of these
+rights, write to info@solitudecamping.app. We will answer within 30 days and will not treat you differently for asking.
+If we turn down a request, you can ask us to reconsider by replying to our answer.</p>
+<h2>12. Children</h2>
+<p>Solitude is not directed to children under 13, and we do not knowingly receive information from them. If you
+believe a child has sent us information, contact us and we will delete it.</p>
+<h2>13. Security</h2>
+<p>All connections between the app and our server use HTTPS. The server's storage and logs are encrypted at rest
+by AWS, the storage is not public, and only the developer can access the AWS account. Automated alerts tell us
+about unusual account activity and failed attempts to reach the server. No system is perfectly secure, which
+is one more reason we keep so little.</p>
+<h2>14. Changes to this policy</h2>
+<p>If the app or the server starts handling data differently, we will update this page before that version of the
+app is released or that server change is made, and change the effective date at the top. If a change means
+more data leaves your phone, the app will tell you before it happens.</p>
+<h2>15. Contact</h2>
+<p>Solitude · info@solitudecamping.app</p>
+</main>
+</body>
+</html>
