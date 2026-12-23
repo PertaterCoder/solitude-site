@@ -29,7 +29,7 @@ th { color: var(--muted); font-weight: 600; }
 <body>
 <main>
 <h1>Solitude | Dispersed camping: Privacy Policy</h1>
-<p><strong>Effective date:</strong> December 22, 2026
+<p><strong>Effective date:</strong> December 23, 2026
 <strong>Developer:</strong> Solitude
 <strong>Contact:</strong> info@solitudecamping.app</p>
 <p>Solitude helps you find places to camp on public land in the United States. It was built so that
@@ -47,9 +47,9 @@ policy says so.</p>
   from Settings. That is always your choice, and nothing is sent unless you send it.</li>
 <li><strong>You can choose to report a spot that isn't a campsite.</strong> The app asks each time. A report contains that
   spot's location, its aerial photo and your reason, and we use it only to train the app (section 8).</li>
-<li><strong>Our server sees the area you download.</strong> To download an area, the app sends our server the rectangle
-  around it. Our server's request log keeps that rectangle with your IP address for 14 days. If you center
-  an area on your current location, the middle of that rectangle is where you were.</li>
+<li><strong>We don't receive the area you choose.</strong> From version 2.0, the app never sends us your circle, its center or its
+  name. Your phone works out which ready-made map squares it needs and downloads those by name, through Amazon's
+  delivery network. We keep no record of who downloaded which square. (Version 1.0 works differently; see section 3.)</li>
 <li><strong>Some features use Apple, Google or the US Geological Survey (USGS),</strong> only when you use them: place search
   and the map on the New Area screen, and the Apple Maps and Google Maps buttons on a spot (section 6).</li>
 </ul>
@@ -66,11 +66,12 @@ policy says so.</p>
 <li>which spots you look at, and which ones you open in a maps app;</li>
 <li>the spots you mark as not a campsite, and why, unless you choose to send a report about one (section 8);</li>
 <li>your settings;</li>
-<li>your location, unless you center an area on it (see sections 3 and 5);</li>
+<li>your location (version 1.0: unless you center an area on it, see sections 3 and 5);</li>
 <li>the app's activity log (see section 8).</li>
 </ul>
 <p><strong>iPhone:</strong> downloaded areas and favorites are excluded from iCloud and computer backups. Your settings and the app's activity
-log are included in your own iPhone backup, like any app's files.
+log are included in your own iPhone backup, like any app's files. If you label spots in developer mode on an iPhone, those labels
+are included in your own iPhone backup too.
 <strong>Android:</strong> only your settings are included in your Google backup and in transfers to a new phone. Areas, scan
 results, favorites and the activity log are not, so favorites do not move to a new phone.</p>
 <p>Deleting an area removes it from your phone; a favorite keeps its own copy until you remove it. Deleting the app removes everything it stored on your phone.</p>
@@ -78,27 +79,35 @@ results, favorites and the activity log are not, so favorites do not move to a n
 the data above. Unless you choose to send us something (section 8), we could not hand it to anyone even if
 asked.</p>
 <h2>3. What our server receives</h2>
-<p>Solitude's data server runs on Amazon Web Services (AWS) in the US West (Oregon) region. AWS hosts it for us.</p>
-<p><strong>When you download an area,</strong> the app sends our server:</p>
+<p>Solitude's data is stored on Amazon Web Services (AWS) in the US West (Oregon) region. From version 2.0, the app gets
+it through <strong>Amazon CloudFront</strong>, a delivery network that answers from a location near you.</p>
+<p><strong>When you download an area in version 2.0,</strong> your phone works out by itself which map squares touch your circle, and
+asks for these by name:</p>
 <ul>
-<li><strong>the area's rectangle:</strong> the south, west, north and east edges around the circle you chose. Its middle is
-  the point you centered the area on. The name you gave the area is <strong>not</strong> sent;</li>
-<li>an identifier for the analysis settings, which is the same for everyone who uses the same settings;</li>
-<li>a key that is the same in every copy of the app (it identifies the app, not you).</li>
+<li><strong>map blocks</strong> of about 4 by 3 miles, with the spots, photos, roads and access information inside them;</li>
+<li><strong>lists</strong> for large squares of about 70 by 50 miles (one degree), which say which blocks exist and how big they are, and
+  which closures are in force. The app also asks for the lists of the large squares your circle touches when you <strong>look at a place on the
+  New Area screen</strong>, before you download, so it can show the real size. The map there opens at the same place in Idaho for
+  everyone, not at your location. If you tap <strong>Use my location</strong>, the lists are those for where you are;</li>
+<li><strong>background map squares</strong> for offline use, each covering several miles.</li>
 </ul>
-<p>The area itself then downloads from Amazon S3 storage through a link that expires after six hours.</p>
-<p><strong>When you tap "Update closures"</strong> on a spot, the app sends the IDs of the large map squares (roughly 17 by 13
-miles) that the whole area touches. It does not send the spot.</p>
-<p><strong>With every request,</strong> like any internet connection, our server sees your <strong>IP address</strong>, the time, and the
-app's name, which is the same for every user of the same app. The app sends no device identifier,
-no advertising identifier and no account.</p>
-<p><strong>Our server never receives</strong> the scores, which spots you look at or open in a maps app, or anything you
-export, unless you send a spot report about one spot (section 8). It learns your location only in the one way described next.</p>
-<p><strong>What the rectangle can reveal.</strong> You choose where an area is, so its rectangle shows which region you are
-interested in. If you tap <strong>Use my location</strong> and download an area around it, the middle of the rectangle is
-your position at that moment, to within about 100 meters (330 feet). That is why we keep the request log for
-only 14 days (see section 4). If you would rather not send it, search for a nearby place or move the map
-instead of using your location.</p>
+<p>Your circle, its center, its size and the name you gave the area are <strong>not</strong> sent. Each request carries a key that is the
+same in every copy of the app (it identifies the app, not you).</p>
+<p><strong>What the squares can reveal.</strong> Together, the blocks of one download outline the region you chose, to within a few
+miles. Amazon's network sees them with your IP address while it answers. We have switched off its request logs, so
+neither the squares nor your address are written down for us, and we cannot look up who downloaded what.</p>
+<p><strong>"Update closures"</strong> in version 2.0 asks for the lists of the large squares again. It does not send the spot.</p>
+<p><strong>Version 1.0</strong> sends our server the rectangle around your circle, whose middle is the point you centered the area on, and
+an identifier for the analysis settings. If you centered the area on your current location, that middle is where you were,
+to within about 100 meters (330 feet). The area then downloads from Amazon S3 storage through a link that expires after six
+hours. "Update closures" in version 1.0 sends the IDs of the map squares (roughly 17 by 13 miles) that the area touches.
+Version 1.0 will stop downloading soon after version 2.0 is out; this part of the policy goes away then.</p>
+<p><strong>With every request,</strong> like any internet connection, the server or delivery network that answers sees your <strong>IP address</strong>,
+the time, and the app's name, which is the same for every user of the same app. On Android the name includes the app's
+version. On iPhone, iOS adds the phone's language setting, for example US English. The app sends no device identifier, no
+advertising identifier and no account.</p>
+<p><strong>We never receive</strong> the scores, which spots you look at or open in a maps app, or anything you export, unless you
+send a spot report about one spot (section 8). Version 2.0 never sends your exact location.</p>
 <h2>4. What we keep, and for how long</h2>
 <div class="table"><table>
 <thead>
@@ -111,8 +120,20 @@ instead of using your location.</p>
 </thead>
 <tbody>
 <tr>
+<td>Map blocks and lists (version 2.0)</td>
+<td><strong>Nothing.</strong> The delivery network's request logs are switched off</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Most-requested files</td>
+<td>Amazon counts how often each file is requested, by everyone together. <strong>No IP addresses.</strong> Amazon offers no way to switch this off, and we never use it for anything you see in the app</td>
+<td>60 days, at Amazon</td>
+<td>Built into Amazon CloudFront</td>
+</tr>
+<tr>
 <td>Server request log</td>
-<td>Time, IP address, the request (including the area rectangle or map-square IDs), the server's answer (status, size, duration), the app name</td>
+<td>Time, IP address, the request, the server's answer (status, size, duration), the app name. From version 2.0: only checks of the service status and the covered states. Requests for background map squares are logged <strong>without</strong> the IP address. From version 1.0: also the area rectangle or map-square IDs</td>
 <td><strong>14 days</strong>, then deleted automatically</td>
 <td>Running the service, fixing errors, spotting abuse</td>
 </tr>
@@ -124,12 +145,12 @@ instead of using your location.</p>
 </tr>
 <tr>
 <td>Daily security summary</td>
-<td>IP addresses other than ours that connected in the last day, with request counts, times, kinds of request and the app name. No rectangles</td>
+<td>IP addresses whose requests were <strong>refused or failed</strong> in the last day, with counts, times, kinds of request and the app name. Requests that were answered are only counted. No rectangles</td>
 <td>90 days</td>
 <td>Noticing abuse of and attacks on the server</td>
 </tr>
 <tr>
-<td>Prepared area files</td>
+<td>Prepared area files (version 1.0 only)</td>
 <td>The area's rectangle, the analysis settings, when it was prepared, and its public data (spots, roads, photos)</td>
 <td>Up to <strong>180 days</strong> after it was last prepared, then deleted automatically</td>
 <td>Not preparing the same area twice</td>
@@ -149,12 +170,12 @@ developer's computer and sent to the developer as a private Slack message when i
 <p>Our AWS account also keeps an audit trail of changes to the account itself, threat-detection findings, and
 cost alerts. These record what happens to our infrastructure, not your requests.</p>
 <h2>5. Your location</h2>
-<p>Solitude asks to use your location <strong>while you use the app</strong>, the first time you tap <strong>Use my location</strong> or
-open an area's map. The app uses it on your phone to center the New Area map and to show your position on
+<p>Solitude asks to use your location <strong>while you use the app</strong>, the first time you tap <strong>Use my location</strong> or, on iPhone, the
+first time you open an area's map. The app uses it on your phone to center the New Area map and to show your position on
 the map. On Android, the app reads your location from the phone's own location service, not from Google Play
-services. It never uses your location in the background and keeps no record of where you have been. The one
-exception is the one you control: if you center an area on where you are, that point is saved with the area on
-your phone, and the area's rectangle is sent when you download it, as described in section 3.</p>
+services. It never uses your location in the background and keeps no record of where you have been. If you
+center an area on where you are, that point is saved with the area on your phone. Version 2.0 does not send it. (In version
+1.0, the area's rectangle is sent when you download it, as described in section 3.)</p>
 <p>You can say no, or change your mind at any time: on iPhone in <strong>Settings &gt; Privacy &amp; Security &gt; Location
 Services &gt; Solitude</strong>, on Android in <strong>Settings &gt; Apps &gt; Solitude &gt; Permissions &gt; Location</strong>. The app works
 without it: search for a place or move the map instead.</p>
@@ -201,13 +222,17 @@ us beyond the requests in section 3.</p>
 problem. It opens your phone's share sheet; nothing is sent unless you pick a destination, such as an email to us,
 and send it. The files contain:</p>
 <ul>
-<li>the app's activity log: <strong>the names of your areas</strong>, download and scan events, counts, timings, error
-  messages, the times you opened a spot in a maps app (not which spot), and download identifiers that we
-  could match to an area's rectangle on our server while that area's files exist (section 4);</li>
-<li>how the on-device model loaded: app version, operating system version, phone model, memory figures and
-  timings.</li>
+<li>the app's activity log: download and scan events, counts, timings, error messages, the times you opened a spot in a
+  maps app (not which spot), and details of the downloads. Version 2.0 writes no area names and no map squares into it.
+  <strong>Version 1.0's log</strong> does contain the names of your areas (if you typed coordinates to pick a place, the name is those
+  coordinates) and identifiers that we could match to an area's rectangle on our server while that area's files exist
+  (section 4). The first time you open version 2.0, it deletes that log from your phone;</li>
+<li>how the on-device model loaded: app version, operating system version, phone model, memory figures, timings, when the
+  phone was last restarted, and a code for this installation of the app. The code is worked out from the app's own folder, leaves
+  your phone only if you share diagnostics, and changes when the app is installed again.</li>
 </ul>
-<p>They do not contain the spots your scan found, their scores, your location, or the coordinates of your areas.
+<p>They do not contain the spots your scan found, their scores or your location, and, apart from version 1.0's log,
+nothing that says where your areas are.
 Sending diagnostics is never required to use the app. If you send them to us, we use
 them only to fix the problem you reported, and we delete them when it is resolved, or after 90 days at the
 latest.</p>
@@ -217,8 +242,8 @@ send us a report; the first time, it shows exactly what a report contains. Nothi
 <strong>Mark and send report</strong>. A report goes to our server and nowhere else. It contains:</p>
 <ul>
 <li>the spot's location (its GPS coordinates);</li>
-<li>the aerial photo of the spot that your phone scanned (USDA NAIP imagery, which is public domain), with a
-  fingerprint (SHA-256) of the file;</li>
+<li>the aerial photo of the spot that your phone scanned (USDA NAIP imagery, which is public domain), with the
+  date the photo was taken and a fingerprint (SHA-256) of the file;</li>
 <li>the reason you picked, and your note if you wrote one;</li>
 <li>the score the app gave the spot, the model version, and which part of your phone ran the model (for example
   the GPU);</li>
@@ -263,15 +288,17 @@ similar crash and performance reports when your phone is set to share usage and 
 <h2>10. Who else handles data, and what we never do</h2>
 <p>We use these service providers. They handle data only to provide their service to us:</p>
 <ul>
-<li><strong>Amazon Web Services</strong> hosts the server, its logs, the area files and spot reports (section 4).</li>
+<li><strong>Amazon Web Services</strong> hosts the server, its logs, the map data and spot reports, and delivers the map data through
+  Amazon CloudFront (sections 3 and 4). Its firewall limits how much one internet address can download at a time, and refuses addresses on
+  Amazon's list of known bad addresses.</li>
 <li><strong>Apple</strong> distributes the iPhone app, runs TestFlight, and provides the iPhone features in section 6.</li>
 <li><strong>Google</strong> distributes the Android app through Google Play, runs Play testing, and may provide place search on
   Android (section 6).</li>
 <li><strong>USGS</strong> serves the public map tiles the Android app loads (section 6).</li>
 <li><strong>Slack</strong> carries the daily security summary to the developer (section 4).</li>
 <li><strong>Anthropic</strong> provides the AI assistant we use to run and troubleshoot the service. When it investigates a
-  problem it may read the server's logs, including IP addresses and area rectangles, and it runs the daily
-  security check.</li>
+  problem it may read the server's logs (section 4), including IP addresses and, from version 1.0, area rectangles. It
+  also runs the daily security check.</li>
 <li><strong>Google (Google Workspace)</strong> handles email you send us.</li>
 <li><strong>GitHub (GitHub Pages)</strong> hosts this web page. The page has no cookies, scripts or analytics; the host keeps its own
   record of visits, including IP addresses.</li>
@@ -287,8 +314,8 @@ required us to, and the short retention periods above mean there is little to di
 <li><strong>Spot reports</strong> are sent only when you tap Mark and send report. Withdraw one in <strong>Settings &gt; Marked spots</strong>,
   or see <a href="https://solitudecamping.app/delete-data">Delete your data</a>.</li>
 <li><strong>Turn off notifications or Live Activities</strong> in your phone's settings (section 7).</li>
-<li><strong>Server records</strong> delete themselves after 14 days (request log) or 180 days (area files, which hold no link
-  to you). Because there are no accounts, we cannot look you up by name. If you send us your IP address and
+<li><strong>Server records</strong> delete themselves after 14 days (request log) or 180 days (version 1.0's area files, which hold no
+  link to you). Because there are no accounts, we cannot look you up by name. If you send us your IP address and
   roughly when you used the app, we will delete the request-log records from that period before the 14 days
   are up and tell you when it is done.</li>
 </ul>
